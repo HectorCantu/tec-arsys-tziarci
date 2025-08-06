@@ -1,0 +1,223 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>net.hedtech.banner.arsys</groupId>
+	<artifactId>tec-arsys-tziarci</artifactId>
+	<version>9.3.26</version>
+	
+	<build>
+		<!-- <finalName>net.hedtech.banner.${project.artifactId}-${project.version}</finalName> -->
+        <finalName>net.hedtech.banner.${project.artifactId}-1.0.0</finalName>
+		<resources>
+			<resource>
+				<directory>src/main/java</directory>
+				<excludes>
+					<exclude>**/*.java</exclude>
+				</excludes>
+			</resource>
+		</resources>
+		<plugins>
+			<!-- <plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-assembly-plugin</artifactId>
+				<executions>
+					<execution> -->
+						<!-- <id>resources</id> -->
+						<!--<goals>
+							<goal>single</goal>
+						</goals>
+						<phase>package</phase>
+						<configuration>
+							<descriptors>
+								<descriptor>src/main/assembly/resource.xml</descriptor>
+							</descriptors>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>  -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-resources-plugin</artifactId>
+				<version>2.5</version>
+				<executions>
+					<execution>
+						<id>copy-resources</id>
+						<phase>validate</phase>
+						<goals>
+							<goal>copy-resources</goal>
+						</goals>
+						<configuration>
+							<outputDirectory>../../../build/ear/target</outputDirectory>
+							<encoding>UTF-8</encoding>
+							<nonFilteredFileExtensions>
+							<nonFilteredFileExtension>zip</nonFilteredFileExtension>
+							</nonFilteredFileExtensions>
+							<resources>          
+								<resource>
+									<directory>../../../reports/target</directory>
+									<filtering>true</filtering>
+									<includes>
+										<include>reports-jasper-resources.zip</include>
+									</includes>
+								</resource>
+								<resource>
+									<directory>../arsys/src/main/java/net/hedtech/banner/arsys/reports/ellucian/jasper-reports</directory>
+									<filtering>true</filtering>
+									<includes>
+										<include>jasper_server_deployable_arsys_reports.zip</include>
+									</includes>
+								</resource>
+								</resources>              
+						</configuration>            
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-jar-plugin</artifactId>
+				<version>3.3.0</version>
+				<configuration>
+				<archive>
+					<manifest>
+					<addDefaultImplementationEntries>true</addDefaultImplementationEntries>
+					</manifest>
+					<manifestEntries>
+						<Implementation-Build-Date>${maven.build.timestamp}</Implementation-Build-Date>
+						<Implementation-Title>Accounts Receivable</Implementation-Title>
+					</manifestEntries>
+				</archive>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-beans</artifactId>
+			<version>4.3.23.RELEASE</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-core</artifactId>
+			<version>4.3.23.RELEASE</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.ws</groupId>
+			<artifactId>spring-ws-core</artifactId>
+			<version>2.4.3.RELEASE</version>
+		</dependency>
+		<dependency>
+			<groupId>javax.servlet</groupId>
+			<artifactId>javax.servlet-api</artifactId>
+			<version>3.0.1</version>
+		</dependency>
+		<dependency>
+			<groupId>ellucian.foundations</groupId>
+			<artifactId>ellucian.foundations.core.appdatalayer.configuration</artifactId>
+			
+		</dependency>
+		<dependency>
+			<groupId>ellucian.foundations</groupId>
+			<artifactId>ellucian.foundations.core.appdatalayer</artifactId>
+			
+		</dependency>
+		<dependency>
+			<groupId>ellucian.foundations</groupId>
+			<artifactId>ellucian.foundations.core.appdatalayer.provider.oracle</artifactId>
+			
+		</dependency>
+		<dependency>
+			<groupId>ellucian.foundations</groupId>
+			<artifactId>ellucian.foundations.core.appsupportlib.configuration</artifactId>
+			
+		</dependency>
+		<dependency>
+			<groupId>ellucian.foundations</groupId>
+			<artifactId>ellucian.foundations.core.appsupportlib</artifactId>
+			
+		</dependency>
+		<dependency>
+			<groupId>ellucian.foundations</groupId>
+			<artifactId>ellucian.foundations.core.reportssupportlib</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>ellucian.foundations</groupId>
+			<artifactId>ellucian.foundations.core.databuffer</artifactId>
+			
+		</dependency>
+		<dependency>
+			<groupId>ellucian.foundations</groupId>
+			<artifactId>ellucian.foundations.core.types</artifactId>
+			
+		</dependency>
+		<dependency>
+			<groupId>ellucian.foundations</groupId>
+			<artifactId>ellucian.foundations.core.utils</artifactId>
+			
+		</dependency>
+		<dependency>
+			<groupId>ellucian.foundations</groupId>
+			<artifactId>ellucian.foundations.extensions</artifactId>
+			
+		</dependency>
+		<dependency>
+			<groupId>ellucian.application</groupId>
+			<artifactId>ellucian.application.common.module.common</artifactId>
+			
+		</dependency>
+		<dependency>
+			<groupId>ellucian.foundations</groupId>
+			<artifactId>ellucian.foundations.flavors.forms</artifactId>
+			
+		</dependency>
+		<dependency>
+			<groupId>ellucian.application</groupId>
+			<artifactId>ellucian.application.common.workspace.forms</artifactId>
+			
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-core</artifactId>
+			<version>4.2.11.RELEASE</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-cas</artifactId>
+			<version>4.2.11.RELEASE</version>
+		</dependency>
+		<dependency>
+			<groupId>net.hedtech.banner.common</groupId>
+			<artifactId>common-libraries</artifactId>
+			<version>${ellucian.banner.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>net.hedtech.banner.common</groupId>
+			<artifactId>general-common</artifactId>
+			<version>${ellucian.banner.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>net.hedtech.banner.common</groupId>
+			<artifactId>document-management</artifactId>
+			<version>${ellucian.banner.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>net.hedtech.banner.reports</groupId>
+			<artifactId>reports</artifactId>
+			<version>${ellucian.banner.version}</version>
+		</dependency>
+		<!-- se agrega dependencia de arsys -->
+		<dependency>
+			<groupId>net.hedtech.banner.arsys</groupId>
+			<artifactId>arsys</artifactId>
+			<version>${ellucian.banner.version}</version>
+		</dependency>
+	</dependencies>
+	<parent>
+		<groupId>net.hedtech.banner.arsys</groupId>
+		<artifactId>aggregator</artifactId>
+		<version>1.0.0</version>
+		<relativePath>../arsys/net.hedtech.banner.arsys</relativePath>
+	</parent>
+</project>

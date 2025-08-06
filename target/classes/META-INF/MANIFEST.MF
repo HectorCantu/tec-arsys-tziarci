@@ -1,0 +1,8 @@
+Manifest-Version: 1.0
+Implementation-Title: Accounts Receivable
+Implementation-Version: 9.3.26
+Build-Jdk-Spec: 1.8
+Created-By: Maven Integration for Eclipse
+Implementation-Vendor: Ellucian
+Implementation-Build-Date: 2025-02-07
+
